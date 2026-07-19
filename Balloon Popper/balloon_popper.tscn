@@ -1,0 +1,56 @@
+[gd_scene load_steps=5 format=3 uid="uid://gnoy1ny5oyyl"]
+
+[ext_resource type="Script" uid="uid://ylxdp1whfdtg" path="res://Balloon Popper/balloon_manager.gd" id="1_hm4d0"]
+[ext_resource type="PackedScene" uid="uid://bi8wadifc5rgh" path="res://Balloon Popper/balloon.tscn" id="2_bxkad"]
+
+[sub_resource type="Environment" id="Environment_4t30t"]
+background_mode = 1
+background_color = Color(0.5922, 0.94, 0.9342034, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_bxkad"]
+font_size = 48
+font_color = Color(0, 0, 0, 1)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_hm4d0")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27295387, 0.4059031, 5.411352)
+fov = 43.6
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.8548575, 0.5188628, 0, -0.5188628, 0.8548575, 0, 8.512493, 11.875057)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_4t30t")
+
+[node name="Balloon" parent="." instance=ExtResource("2_bxkad")]
+
+[node name="Balloon2" parent="." instance=ExtResource("2_bxkad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.66149676, 1.5537658, 0)
+clicks_to_pop = 4
+size_increase = 0.5
+
+[node name="Balloon3" parent="." instance=ExtResource("2_bxkad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8970857, -0.7934413, 0)
+clicks_to_pop = 1
+
+[node name="Balloon4" parent="." instance=ExtResource("2_bxkad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4011352, 1.1437291, 0)
+clicks_to_pop = 20
+size_increase = 0.02
+score_to_give = 5
+
+[node name="Balloon5" parent="." instance=ExtResource("2_bxkad")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5332577, 0.2825762, 0)
+clicks_to_pop = 3
+size_increase = 1.0
+score_to_give = 3
+
+[node name="ScoreText" type="Label" parent="."]
+offset_left = 23.0
+offset_top = 26.0
+offset_right = 261.0
+offset_bottom = 76.0
+text = "Score: 10"
+label_settings = SubResource("LabelSettings_bxkad")
